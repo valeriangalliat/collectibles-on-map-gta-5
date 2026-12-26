@@ -47,6 +47,11 @@ void LoadConfig(HMODULE hModule) {
   g_config.knifeFlights = readBool("KnifeFlight", path);
   g_config.stuntJumps = readBool("StuntJump", path);
 
+  char detailed[16]{};
+  GetPrivateProfileStringA("Labels", "DetailedPeyoteLabels", "false", detailed,
+                           sizeof(detailed), path.c_str());
+  g_config.detailedPeyoteLabels = _strcmpi(detailed, "true") == 0;
+
   g_config.toggleKey =
       static_cast<DWORD>(readInt("Keybinds", "ToggleKey", VK_F11, path));
   g_config.showAll = true;

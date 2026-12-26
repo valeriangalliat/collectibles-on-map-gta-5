@@ -25,7 +25,16 @@ void AddCollectibleBlips(CollectibleInfo &info) {
         UI::SET_BLIP_COLOUR(blip, info.colorId);
         UI::SET_BLIP_SCALE(blip, 0.75f);
         UI::SET_BLIP_AS_SHORT_RANGE(blip, TRUE);
-        UI::BEGIN_TEXT_COMMAND_SET_BLIP_NAME(const_cast<char *>(info.name));
+        if (GetConfig().detailedPeyoteLabels &&
+            &info == &allCollectibles[static_cast<int>(CollectibleKind::PeyotePlants)]) {
+          const char *label = i < 15 ? "Peyote Plant: Land"
+                            : i < 21 ? "Peyote Plant: Bird"
+                                     : "Peyote Plant: Aquatic";
+          UI::BEGIN_TEXT_COMMAND_SET_BLIP_NAME(const_cast<char *>("STRING"));
+          UI::_ADD_TEXT_COMPONENT_STRING(const_cast<char *>(label));
+        } else {
+          UI::BEGIN_TEXT_COMMAND_SET_BLIP_NAME(const_cast<char *>(info.name));
+        }
         UI::END_TEXT_COMMAND_SET_BLIP_NAME(blip);
         info.blips[i] = blip;
       }
