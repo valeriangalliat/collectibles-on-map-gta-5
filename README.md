@@ -14,6 +14,7 @@ SubmarinePart=true
 HiddenPackage=true
 MonkeyMosaic=true
 PeyotePlant=true
+GoldenPeyote=true
 EpsilonTract=true
 UnderTheBridge=true
 KnifeFlight=true
@@ -25,6 +26,11 @@ StuntJump=true
 ; https://github.com/sepehrsohrabi/Decimal-Virtual-Key-Codes
 ToggleKey=122
 ```
+
+Golden peyote locations appear after collecting all 27 regular plants and
+finishing The Last One. Grey means another weekday, yellow means today, and
+green means today's time and weather match (05:30–08:00, FOGGY or XMAS).
+Set GoldenPeyote=false to hide them.
 
 ## Credits
 

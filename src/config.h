@@ -16,6 +16,7 @@ struct Config {
   bool hiddenPackages = true;
   bool monkeyMosaics = true;
   bool peyotePlants = true;
+  bool goldenPeyote = true;
   bool epsilonTracts = true;
   bool underTheBridge = true;
   bool knifeFlights = true;

@@ -42,6 +42,7 @@ void LoadConfig(HMODULE hModule) {
   g_config.hiddenPackages = readBool("HiddenPackage", path);
   g_config.monkeyMosaics = readBool("MonkeyMosaic", path);
   g_config.peyotePlants = readBool("PeyotePlant", path);
+  g_config.goldenPeyote = readBool("GoldenPeyote", path);
   g_config.epsilonTracts = readBool("EpsilonTract", path);
   g_config.underTheBridge = readBool("UnderTheBridge", path);
   g_config.knifeFlights = readBool("KnifeFlight", path);
@@ -67,6 +68,7 @@ void LoadConfig(HMODULE hModule) {
   set(CollectibleKind::OceanPackages, g_config.hiddenPackages);
   set(CollectibleKind::MonkeyMosaics, g_config.monkeyMosaics);
   set(CollectibleKind::PeyotePlants, g_config.peyotePlants);
+  set(CollectibleKind::GoldenPeyote, g_config.goldenPeyote);
   set(CollectibleKind::EpsilonTracts, g_config.epsilonTracts);
   set(CollectibleKind::UnderTheBridge, g_config.underTheBridge);
   set(CollectibleKind::KnifeFlights, g_config.knifeFlights);

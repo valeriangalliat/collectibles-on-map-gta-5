@@ -25,6 +25,7 @@ enum class CollectibleKind : int {
   UnderTheBridge,
   KnifeFlights,
   StuntJumps,
+  GoldenPeyote,
   TotalCount // sentinel: number of collectible kinds
 };
 
@@ -39,7 +40,7 @@ struct CollectibleInfo {
   bool enabled = true;
 };
 
-extern std::array<CollectibleInfo, 11> allCollectibles;
+extern std::array<CollectibleInfo, static_cast<int>(CollectibleKind::TotalCount)> allCollectibles;
 
 void AddCollectibleBlips(CollectibleInfo &info);
 void RemoveCollectibleBlips(CollectibleInfo &info);

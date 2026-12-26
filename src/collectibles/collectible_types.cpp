@@ -36,6 +36,22 @@ static bool IsPeyoteCollected(int index) {
   return word && ((*word >> bitIndex) & 1U);
 }
 
+static bool GoldenPeyoteUnlocked() {
+  const int base = GetConfig().computedOffset;
+  const auto *complete = getGlobalPtr(base + 144);
+  if (!complete || *complete != 1)
+    return false;
+
+  // standard_global_reg: SAVED_RANDOM_CHARACTERS sits 8525 slots after
+  // the collectible base. animal_controller tests bit 3 of RC_THELASTONE.
+  const int characters = base + 8525;
+  const auto *size = getGlobalPtr(characters);
+  if (!size || *size != 63)
+    return false;
+  const auto *lastOne = getGlobalPtr(characters + 1 + 57 * 6);
+  return lastOne && (*lastOne & (1U << 3));
+}
+
 static bool IsUSJCollected(int index) {
   if (index < 0 || index >= CollectibleCoords::USJ_TOTAL)
     return false;
@@ -46,7 +62,7 @@ static bool IsUSJCollected(int index) {
   return isCompleted != 0;
 }
 
-std::array<CollectibleInfo, 11> allCollectibles{{
+std::array<CollectibleInfo, static_cast<int>(CollectibleKind::TotalCount)> allCollectibles{{
     {"NUM_HIDDEN_PACKAGES_1",
      [](int i) { return (bool)STATS::GET_PACKED_STAT_BOOL_CODE(755 + i, -1); },
      []() { return IsScriptRunning("spaceshipparts"); }, 752, 52,
@@ -98,4 +114,6 @@ std::array<CollectibleInfo, 11> allCollectibles{{
     {"SC_MSC_STJ", [](int i) { return IsUSJCollected(i); }, nullptr, 559, 39,
      CollectibleCoords::usj,
      std::vector<Blip>(CollectibleCoords::USJ_TOTAL, 0)},
+    {"Golden Peyote", nullptr, GoldenPeyoteUnlocked, 469, 55,
+     CollectibleCoords::goldenPeyote, std::vector<Blip>(7, 0)},
 }};

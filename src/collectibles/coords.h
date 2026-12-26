@@ -285,6 +285,13 @@ inline constexpr float usj[USJ_TOTAL][3] = {
     {-594.9152f, -109.8597f, 40.9668f},  {-726.3411f, -58.7909f, 39.6752f},
     {1480.1853f, -2218.5376f, 77.7565f}, {367.1641f, -2522.2588f, 6.2464f}};
 
+// animal_controller uses GET_CLOCK_DAY_OF_WEEK order, starting on Sunday.
+inline constexpr float goldenPeyote[7][3] = {
+    {-1597.148f, 4593.326f, 38.139f}, {-1562.325f, 4462.752f, 17.231f},
+    {-1472.531f, 4439.456f, 18.862f}, {34.291f, 4322.551f, 42.358f},
+    {295.732f, 4275.579f, 40.985f},    {1106.727f, 4520.82f, 50.421f},
+    {1662.614f, 5152.309f, 151.377f}};
+
 // Bridge index mapping (50 physical locations → collectible slots)
 inline constexpr int bridgeIndices[BRIDGE_TOTAL] = {
     0,  1,  3,  4,  5,  6,  7,  9,  10, 11, 12, 13, 14, 15, 16, 17, 18,
