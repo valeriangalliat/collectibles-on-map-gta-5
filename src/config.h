@@ -22,6 +22,7 @@ struct Config {
   bool knifeFlights = true;
   bool stuntJumps = true;
 
+  bool detailedPeyoteLabels = false;
   DWORD toggleKey = VK_F11;
   bool showAll = true;
 

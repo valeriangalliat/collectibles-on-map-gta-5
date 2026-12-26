@@ -9,6 +9,12 @@
 #include "script.h"
 #include <cstring>
 
+static void SetLiteralName(Blip blip, const char *text) {
+  UI::BEGIN_TEXT_COMMAND_SET_BLIP_NAME(const_cast<char *>("STRING"));
+  UI::_ADD_TEXT_COMPONENT_STRING(const_cast<char *>(text));
+  UI::END_TEXT_COMMAND_SET_BLIP_NAME(blip);
+}
+
 // Only English uses these capitalization rules. Preserve the original text
 // keys for other languages, including the built-in Package label.
 static void SetBlipName(Blip blip, const char *key) {
@@ -31,9 +37,7 @@ static void SetBlipName(Blip blip, const char *key) {
   if (invoke<int>(0x2BDD44CC428A7EAE) == 0) { // GET_CURRENT_LANGUAGE
     for (const auto &entry : titles) {
       if (strcmp(key, entry.key) == 0) {
-        UI::BEGIN_TEXT_COMMAND_SET_BLIP_NAME(const_cast<char *>("STRING"));
-        UI::_ADD_TEXT_COMPONENT_STRING(const_cast<char *>(entry.title));
-        UI::END_TEXT_COMMAND_SET_BLIP_NAME(blip);
+        SetLiteralName(blip, entry.title);
         return;
       }
     }
@@ -95,9 +99,16 @@ void AddCollectibleBlips(CollectibleInfo &info) {
         UI::SET_BLIP_SCALE(blip, 0.75f);
         UI::SET_BLIP_AS_SHORT_RANGE(blip, TRUE);
         if (golden) {
-          UI::BEGIN_TEXT_COMMAND_SET_BLIP_NAME(const_cast<char *>("STRING"));
-          UI::_ADD_TEXT_COMPONENT_STRING(const_cast<char *>(info.name));
-          UI::END_TEXT_COMMAND_SET_BLIP_NAME(blip);
+          static const char *const names[] = {
+              "Golden Peyote: Sunday", "Golden Peyote: Monday",
+              "Golden Peyote: Tuesday", "Golden Peyote: Wednesday",
+              "Golden Peyote: Thursday", "Golden Peyote: Friday",
+              "Golden Peyote: Saturday"};
+          SetLiteralName(blip, GetConfig().detailedPeyoteLabels ? names[i] : info.name);
+        } else if (peyote && GetConfig().detailedPeyoteLabels) {
+          SetLiteralName(blip, i < 15 ? "Peyote Plant: Land"
+                               : i < 21 ? "Peyote Plant: Bird"
+                                        : "Peyote Plant: Aquatic");
         } else {
           SetBlipName(blip, info.name);
         }

@@ -20,6 +20,10 @@ UnderTheBridge=true
 KnifeFlight=true
 StuntJump=true
 
+[Labels]
+; Distinct names can create separate rows in the Story Mode map legend.
+DetailedPeyoteLabels=false
+
 [Keybinds]
 ; Virtual-key code for toggling all collectibles on/off
 ; Default: F11
@@ -31,6 +35,10 @@ Golden peyote locations appear after collecting all 27 regular plants and
 finishing The Last One. Grey means another weekday, yellow means today, and
 green means today's time and weather match (05:30–08:00, FOGGY or XMAS).
 Set GoldenPeyote=false to hide them.
+
+After 27/27, regular peyote locations return with checkmarks. Epsilon
+shows only the next tract. To show regular plant types and golden weekdays,
+set DetailedPeyoteLabels=true. Story Mode may list each name separately.
 
 ## Credits
 
