@@ -9,13 +9,22 @@
 #include "script.h"
 
 void AddCollectibleBlips(CollectibleInfo &info) {
+  // animal_controller bypasses the individual pickup masks after 27/27.
+  const bool peyote =
+      &info == &allCollectibles[static_cast<int>(CollectibleKind::PeyotePlants)];
+  bool replay = false;
+  if (peyote) {
+    const auto *complete = getGlobalPtr(GetConfig().computedOffset + 144);
+    replay = complete && *complete == 1;
+  }
+
   if (info.isAccessible && !info.isAccessible()) {
     RemoveCollectibleBlips(info);
     return;
   }
 
   for (int i = 0; i < info.blips.size(); i++) {
-    bool collected = info.isCollected && info.isCollected(i);
+    bool collected = !replay && info.isCollected && info.isCollected(i);
 
     if (!collected && info.enabled) {
       if (info.blips[i] == 0) {
@@ -29,6 +38,9 @@ void AddCollectibleBlips(CollectibleInfo &info) {
         UI::END_TEXT_COMMAND_SET_BLIP_NAME(blip);
         info.blips[i] = blip;
       }
+      // The final plant can already have a blip when the flag changes.
+      if (peyote)
+        invoke<Void>(0x74513EA3E505181E, info.blips[i], replay); // SHOW_TICK_ON_BLIP
     } else if (info.blips[i] != 0) {
       UI::REMOVE_BLIP(&info.blips[i]);
       info.blips[i] = 0;
